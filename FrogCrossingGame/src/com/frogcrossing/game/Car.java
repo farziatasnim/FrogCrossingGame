@@ -53,10 +53,45 @@ public class Car implements Cloneable {
     }
 
     public void draw(Graphics g) {
-        g.drawImage(image, x, y, 70, 50, null);
+
+        Graphics2D g2 = (Graphics2D) g.create();
+
+        int width = 70;
+        int height = 50;
+
+        // Car-এর center
+        int centerX = x + width / 2;
+        int centerY = y + height / 2;
+
+        // Speed অনুযায়ী car ঘুরবে
+        if (speed > 0) {
+            // Right
+            g2.rotate(Math.PI / 2, centerX, centerY);
+
+        } else if (speed < 0) {
+            // Left
+            g2.rotate(-Math.PI / 2, centerX, centerY);
+        }
+
+        g2.drawImage(
+                image,
+                x,
+                y,
+                width,
+                height,
+                null
+        );
+
+        g2.dispose();
     }
 
     public Rectangle getBounds() {
-        return new Rectangle(x, y, 70, 50);
+
+        return new Rectangle(
+                x,
+                y,
+                70,
+                50
+        );
     }
 }
